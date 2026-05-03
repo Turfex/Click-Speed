@@ -12,18 +12,14 @@ static bool isEnabled() {
     return Mod::get()->getSettingValue<bool>("modenabled");
 }
 
-// ---------------- SAFE SPEED CONTROL ----------------
-
-class $modify(MyScheduler, CCScheduler) {
+class $modify(Scheduler, CCScheduler) {
 public:
     void update(float dt) {
         CCScheduler::update(dt * currentSpeed);
     }
 };
 
-// ---------------- INPUT ----------------
-
-class $modify(MyBase, GJBaseGameLayer) {
+class $modify(Base, GJBaseGameLayer) {
 public:
 
     void handleButton(bool hold, int button, bool player1) {
@@ -43,9 +39,7 @@ public:
     }
 };
 
-// ---------------- PLAYLAYER ----------------
-
-class $modify(MyPlayLayer, PlayLayer) {
+class $modify(PlayLayer) {
 public:
 
     bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
@@ -73,9 +67,8 @@ public:
     }
 };
 
-// ---------------- DEATH RESET ----------------
 
-class $modify(MyDeathReset, PlayLayer) {
+class $modify(DeathReset, PlayLayer) {
 public:
     void destroyPlayer(PlayerObject* player, GameObject* obj) {
         PlayLayer::destroyPlayer(player, obj);

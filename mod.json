@@ -10,7 +10,7 @@
 	"name": "Click Speed",
 	"version": "v1.0.0",
 	"developer": "RealDarnexGD",
-	"description": "",
+	"description": "This mod makes the game faster every click. On the bottom left there is a label that shows you the speed. Have fun!",
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"
 	},
